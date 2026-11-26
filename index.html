@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A comic-horror countdown to exam day, December 9, 2026 at 10:00 AM IST.">
+  <meta property="og:title" content="The Exam Is Coming">
+  <meta property="og:description" content="December 9, 2026 · 10:00 AM IST. The syllabus knows what you did last semester.">
+  <title>The Exam Is Coming</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      --ink: #191714;
+      --paper: #f8eed9;
+      --red: #d43e28;
+      --yellow: #f9cf4f;
+      --display: "Barlow Condensed", Impact, "Arial Narrow", sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: clamp(16px, 4vw, 56px);
+      color: var(--ink);
+      background: radial-gradient(#30261c 1px, transparent 1px) 0 0 / 7px 7px, #191714;
+      font-family: system-ui, sans-serif;
+    }
+
+    main {
+      max-width: 1060px;
+      margin: auto;
+      padding: clamp(14px, 3vw, 32px);
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      box-shadow: 7px 7px 0 var(--red);
+    }
+
+    header { padding-bottom: 16px; }
+
+    h1 {
+      margin: 0;
+      font: italic 900 clamp(2.7rem, 8.6vw, 7rem)/.9 var(--display);
+      letter-spacing: -.02em;
+      text-transform: uppercase;
+    }
+
+    h1 span { color: #b92f21; }
+
+    .spread {
+      display: grid;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
+      gap: 12px;
+    }
+
+    .monster, .clock, .caption { border: 3px solid var(--ink); }
+
+    .clock {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+      padding: clamp(16px, 3vw, 33px);
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .clock h2 {
+      margin: 0;
+      color: var(--yellow);
+      font: 800 clamp(1.7rem, 3.1vw, 2.3rem)/1 var(--display);
+      text-transform: uppercase;
+    }
+
+    time {
+      display: block;
+      margin-top: 9px;
+      font: 500 .875rem/1.6 var(--mono);
+    }
+
+    dl {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      margin: 24px 0 0;
+    }
+
+    dl div {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 2px 10px;
+      border: 1px solid #786c58;
+      background: #26221d;
+    }
+
+    dd {
+      margin: 0;
+      font: 900 clamp(2.05rem, 5.2vw, 4.1rem)/1 var(--display);
+      font-variant-numeric: tabular-nums;
+    }
+
+    dt { font: 500 .875rem var(--mono); }
+    #status { color: var(--yellow); font-weight: 700; }
+    #status:empty { margin: 0; }
+
+    .monster {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      min-height: 300px;
+      padding: 16px;
+      overflow: hidden;
+      background:
+        radial-gradient(#20161055 1px, transparent 1.5px) 0 0 / 6px 6px,
+        repeating-conic-gradient(from 14deg at 52% 88%, transparent 0 22deg, #8f291a39 23deg 33deg),
+        #ec7d46;
+    }
+
+    .sheet {
+      width: 135px;
+      height: 162px;
+      margin: 37px 0 4px;
+      transform: rotate(-10deg);
+      border: 3px solid var(--ink);
+      border-radius: 2px 20px 15px 7px;
+      box-shadow: 7px 8px 0 var(--ink);
+      background: repeating-linear-gradient(var(--paper) 0 16px, #d6c6a7 17px 18px);
+    }
+
+    .sheet-title {
+      display: block;
+      margin: 9px 0 0 10px;
+      font: 900 1.3rem var(--display);
+    }
+
+    .eyes {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .eyes i {
+      width: 33px;
+      height: 24px;
+      background: var(--ink);
+      border-radius: 12% 34% 65% 66%;
+      transform: rotate(18deg);
+      box-shadow: inset -7px -5px #9c2b1d;
+    }
+
+    .eyes i + i { transform: rotate(-18deg) scaleX(-1); }
+
+    .mouth {
+      width: 55px;
+      height: 32px;
+      margin: 9px auto;
+      border: 3px solid var(--ink);
+      border-radius: 4px 4px 22px 22px;
+      background:
+        linear-gradient(135deg, var(--paper) 8px, transparent 0) 0 0 / 12px 12px repeat-x,
+        var(--ink);
+    }
+
+    .speech {
+      position: absolute;
+      z-index: 1;
+      top: 13px;
+      left: 50%;
+      width: max-content;
+      max-width: calc(100% - 32px);
+      margin: 0;
+      padding: 7px 13px;
+      transform: translateX(-50%) rotate(-4deg);
+      border: 3px solid var(--ink);
+      border-radius: 50% 42% 47% 43% / 37% 45% 50% 52%;
+      background: #fff7e4;
+      box-shadow: 3px 3px var(--ink);
+      font: 800 clamp(1.05rem, 2.3vw, 1.45rem)/1.08 var(--display);
+      text-align: center;
+    }
+
+    .speech::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 40%;
+      width: 14px;
+      height: 14px;
+      background: inherit;
+      border-right: 3px solid var(--ink);
+      border-bottom: 3px solid var(--ink);
+      transform: skewX(15deg) rotate(45deg);
+    }
+
+    .captions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .caption {
+      margin: 0;
+      padding: 12px 16px 14px;
+      background: var(--yellow);
+      box-shadow: 3px 3px var(--ink);
+      font: 800 clamp(1.15rem, 2.6vw, 1.6rem)/1.12 var(--display);
+    }
+
+    .caption:nth-child(2) { background: #ffd8bc; }
+    .caption:nth-child(3) { background: #dbdfbe; }
+
+    @media (max-width: 700px) {
+      .spread, .captions { grid-template-columns: 1fr; }
+      .monster { min-height: 245px; }
+    }
+
+    @media (max-width: 380px) {
+      dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header><h1>The Exam <span>Is Coming</span></h1></header>
+
+    <div class="spread">
+      <section class="clock" aria-labelledby="countdown-heading">
+        <h2 id="countdown-heading">Time until the exam</h2>
+        <time id="deadline" datetime="2026-12-09T10:00:00+05:30">
+          Wed, 9 December 2026 · 10:00 AM IST
+        </time>
+        <dl aria-label="Time remaining">
+          <div><dt>Days</dt><dd id="days">–</dd></div>
+          <div><dt>Hours</dt><dd id="hours">–</dd></div>
+          <div><dt>Minutes</dt><dd id="minutes">–</dd></div>
+          <div><dt>Seconds</dt><dd id="seconds">–</dd></div>
+        </dl>
+        <p id="status" role="status"></p>
+        <noscript><p>Enable JavaScript to see the live countdown.</p></noscript>
+      </section>
+
+      <div class="monster">
+        <div class="sheet" aria-hidden="true">
+          <span class="sheet-title">EXAM PAPER</span>
+          <div class="eyes"><i></i><i></i></div>
+          <div class="mouth"></div>
+        </div>
+        <p class="speech">Psst… remember the chapter you skipped?</p>
+      </div>
+    </div>
+
+    <section class="captions" aria-label="Study heckles">
+      <p class="caption">Go on, watch another reel. The syllabus loves a good cliffhanger.</p>
+      <p class="caption">You can close the textbook. It knows where you live.</p>
+      <p class="caption">Do one practice question. Give the examiner a plot twist.</p>
+    </section>
+  </main>
+
+  <script>
+    const deadline = Date.parse(document.getElementById('deadline').dateTime);
+    const units = [
+      ['days', 86400],
+      ['hours', 3600],
+      ['minutes', 60],
+      ['seconds', 1]
+    ].map(([id, size]) => [document.getElementById(id), size]);
+
+    function updateCountdown() {
+      const remainingMs = deadline - Date.now();
+      let seconds = Math.max(0, Math.ceil(remainingMs / 1000));
+
+      for (const [element, size] of units) {
+        const value = String(Math.floor(seconds / size)).padStart(2, '0');
+        if (element.textContent !== value) element.textContent = value;
+        seconds %= size;
+      }
+
+      if (remainingMs <= 0) {
+        document.getElementById('status').textContent = 'Pens up. The exam has arrived.';
+        return;
+      }
+
+      setTimeout(updateCountdown, remainingMs % 1000 || 1000);
+    }
+
+    updateCountdown();
+  </script>
+</body>
+</html>
